@@ -12,9 +12,11 @@ body { margin: 0; background: var(--bg); color: var(--ink);
 main { max-width: 640px; margin: 0 auto; padding: 2rem 1rem 3rem; }
 h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
 header p { margin: .25rem 0 1.5rem; color: var(--muted); }
-form { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; }
+form, .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+.panel form { border: 0; padding: 0; margin: 0; background: none; }
+h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
 label { display: block; font-weight: 600; font-size: .9rem; margin: .5rem 0 .25rem; }
-input[type=text] { width: 100%; padding: .55rem .65rem; font: inherit; color: inherit;
+input[type=text], select { width: 100%; padding: .55rem .65rem; font: inherit; color: inherit;
   background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
 input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 button { font: inherit; cursor: pointer; padding: .4rem .8rem; border-radius: 4px;
@@ -34,3 +36,15 @@ button[type=submit] { background: var(--accent); border-color: var(--accent); co
 .delete-task { color: var(--err); }
 footer { margin-top: 2rem; }
 a { color: var(--accent); }
+
+.inline-form { display: flex; gap: .5rem; margin-top: .75rem; }
+.inline-form input { flex: 1; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.chips li, .task-category { font-size: .8rem; padding: .15rem .6rem; border-radius: 999px;
+  border: 1px solid var(--accent); color: var(--accent); white-space: nowrap; }
+.filters { display: flex; gap: 1rem; flex-wrap: wrap; }
+.filters > div { flex: 1; min-width: 180px; }
+.task-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.request-log { font-size: .8rem; color: var(--muted); margin: 0 0 1rem; overflow-wrap: anywhere; }
+.inline-form button { background: var(--accent); border-color: var(--accent); color: #fff; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
