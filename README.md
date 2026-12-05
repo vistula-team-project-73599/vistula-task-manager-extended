@@ -137,4 +137,4 @@ python -m http.server 8000
 ## Team collaboration (Pull Requests)
 
 - Pull Request my partner (74169) created in this repository, adding `statistics.html` (merged): https://github.com/vistula-team-project-73599/vistula-task-manager-extended/pull/1
-- Pull Request I created in my partner's repository, adding `statistics.html`: https://github.com/vistula-team-project-74169/vistula-task-manager-extended/pull/1
+- Pull Request I created in my partner's repository, adding `statistics.html` (merged): https://github.com/vistula-team-project-74169/vistula-task-manager-extended/pull/1
