@@ -48,3 +48,4 @@ a { color: var(--accent); }
 .request-log { font-size: .8rem; color: var(--muted); margin: 0 0 1rem; overflow-wrap: anywhere; }
 .inline-form button { background: var(--accent); border-color: var(--accent); color: #fff; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+input[type=color] { width: 3rem; height: 2.2rem; padding: 0; border: 1px solid var(--line); border-radius: 4px; }

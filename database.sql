@@ -16,6 +16,7 @@ create table public.tasks (
   title       text    not null,                -- required
   description text,                            -- optional
   completed   boolean not null default false,  -- default false
+  color       text    not null default '#1f5fbf',  -- task colour, e.g. #ff8800
   category_id bigint  not null                 -- every task belongs to exactly one category
               references public.categories (id) -- FOREIGN KEY -> categories.id
 );

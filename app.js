@@ -11,6 +11,7 @@ const form = $("task-form");
 const titleInput = $("task-title");
 const descInput = $("task-description");
 const categorySelect = $("task-category");
+const colorInput = $("task-color");
 const submitBtn = $("task-submit");
 const cancelBtn = $("task-cancel");
 const list = $("task-list");
@@ -124,6 +125,7 @@ function render(tasks) {
     const item = document.createElement("div");
     item.className = "task-item" + (t.completed ? " done" : "");
     item.dataset.id = t.id;
+    item.style.borderLeftColor = t.color || "#1f5fbf"; // the task's colour on the left edge
 
     const title = document.createElement("h3");
     title.className = "task-title";
@@ -173,6 +175,7 @@ function startEdit(t) {
   titleInput.value = t.title;
   descInput.value = t.description || "";
   categorySelect.value = t.category_id;
+  colorInput.value = t.color || "#1f5fbf";
   $("task-form-heading").textContent = `Edit task #${t.id}`;
   submitBtn.textContent = "Save changes";
   cancelBtn.hidden = false;
@@ -182,6 +185,7 @@ function startEdit(t) {
 function resetForm() {
   editingId = null;
   form.reset();
+  colorInput.value = "#1f5fbf";
   categorySelect.selectedIndex = 0;
   $("task-form-heading").textContent = "New task";
   submitBtn.textContent = "Add task";
@@ -214,13 +218,14 @@ async function deleteTask(id) {
   }
 }
 
-// POST /tasks (create) or PATCH /tasks?id=eq.{id} (update, including the category)
+// POST /tasks (create) or PATCH /tasks?id=eq.{id} (update, including the category and colour)
 form.addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const body = {
     title: titleInput.value.trim(),
     description: descInput.value.trim() || null,
     category_id: Number(categorySelect.value),
+    color: colorInput.value,
   };
   if (!body.title) return showStatus("Title is required.", true);
   if (!body.category_id) return showStatus("Please choose a category.", true);
